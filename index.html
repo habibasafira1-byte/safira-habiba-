@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Safira Cookies — Toko Online</title>
+  <style>
+    :root{
+      --bg:#f6efe6;
+      --brown-1:#7b4f3a;
+      --brown-2:#a8775a;
+      --accent:#f3d7c0;
+      --card:#fff7f2;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0; background:linear-gradient(180deg,var(--bg),#efe3d6); color:var(--brown-1)}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(0,0,0,0.04);}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--brown-2),var(--brown-1));display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-size:20px}
+    h1{margin:0;font-size:18px}
+    .tag{font-size:13px;color:var(--brown-2)}
+
+    .container{max-width:980px;margin:22px auto;padding:0 18px}
+
+    .hero{display:flex;gap:18px;align-items:center;padding:18px;border-radius:14px;background:linear-gradient(90deg,var(--accent),#fff);box-shadow:0 6px 18px rgba(121,82,60,0.08)}
+    .hero .left{flex:1}
+    .hero .right{width:220px}
+    .hero p{margin:10px 0 0;color:#5a3f32}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:18px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 14px rgba(112,73,53,0.06);display:flex;flex-direction:column;gap:10px}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:10px}
+    .card h3{margin:0;font-size:16px}
+    .price{font-weight:700;color:var(--brown-1)}
+    .add{background:var(--brown-2);border:none;color:white;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+    .cart-btn{position:fixed;right:18px;bottom:18px;background:var(--brown-1);color:white;border-radius:999px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,0.15);cursor:pointer;border:none}
+    .cart-count{background:#ffd9c9;color:var(--brown-1);padding:2px 8px;border-radius:999px;font-weight:700;margin-left:8px}
+
+    /* cart panel */
+    .cart-panel{position:fixed;right:18px;bottom:72px;width:320px;max-height:70vh;background:rgba(255,255,255,0.98);border-radius:12px;box-shadow:0 18px 48px rgba(92,63,53,0.12);overflow:auto;padding:12px;display:none}
+    .cart-item{display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px dashed rgba(0,0,0,0.04)}
+    .cart-item img{width:56px;height:48px;object-fit:cover;border-radius:8px}
+    .qty{display:flex;gap:8px;align-items:center}
+    .qty button{padding:4px 8px;border-radius:6px;border:1px solid #e6cfc1;background:white;cursor:pointer}
+
+    .checkout-area{padding:12px}
+    .checkout-area input, .checkout-area textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e6cfc1;margin-bottom:8px}
+    .whatsapp{background:#25D366;color:white;padding:10px;border-radius:10px;border:none;width:100%;font-weight:700;cursor:pointer}
+
+    footer{margin:30px 0;text-align:center;color:#6b4f43}
+
+    @media(max-width:560px){ .hero{flex-direction:column} .hero .right{width:100%} .cart-panel{right:10px;left:10px;width:auto} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>Safira Cookies</h1>
+        <div class="tag">Cookies homemade — cokelat aesthetic</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:13px;color:#8b5f4a">Alamat toko: Jl. Melati No.12, Bandung</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="left">
+        <h2>Selamat datang di Safira Cookies</h2>
+        <p>Berbagai pilihan cookies lezat, rempah dan cokelat. Pilih, masukkan keranjang, lalu Checkout lewat WhatsApp — langsung kirim pesanan Anda ke penjual.</p>
+      </div>
+      <div class="right">
+        <img src="https://via.placeholder.com/420x260.png?text=Safira+Cookies" style="width:100%;border-radius:10px;" alt="Safira Cookies" />
+      </div>
+    </section>
+
+    <section>
+      <div class="grid" id="productGrid">
+        <!-- product cards injected by JS -->
+      </div>
+    </section>
+
+    <button class="cart-btn" id="openCartBtn">Keranjang <span class="cart-count" id="cartCount">0</span></button>
+
+    <aside class="cart-panel" id="cartPanel">
+      <h3>Keranjang Anda</h3>
+      <div id="cartItems"></div>
+      <div style="padding:8px;border-top:1px solid rgba(0,0,0,0.04)">
+        <div style="display:flex;justify-content:space-between;align-items:center"><strong>Total:</strong><div id="cartTotal">Rp0</div></div>
+      </div>
+      <div class="checkout-area">
+        <input type="text" id="custName" placeholder="Nama penerima" />
+        <textarea id="custAddress" rows="2" placeholder="Alamat lengkap (jalan, kec., kota)"></textarea>
+        <select id="payMethod">
+          <option value="Transfer Bank">Transfer Bank</option>
+          <option value="COD">COD (Cash on Delivery)</option>
+          <option value="E-Wallet">E-Wallet</option>
+        </select>
+        <button class="whatsapp" id="checkoutBtn">Checkout & Kirim ke WhatsApp</button>
+      </div>
+    </aside>
+
+    <footer>
+      <small>Hubungi penjual: 0838-2183-2636 (WhatsApp). Silakan isi nama & alamat sebelum checkout.</small>
+    </footer>
+  </main>
+
+  <script>
+    // ======= DATA PRODUK =======
+    const products = [
+      {id:1,name:'Classic Chocolate Chip',price:22000,img:'https://via.placeholder.com/400x300.png?text=Chocolate+Chip'},
+      {id:2,name:'Double Cocoa Cookies',price:25000,img:'https://via.placeholder.com/400x300.png?text=Double+Cocoa'},
+      {id:3,name:'Oatmeal Raisin',price:20000,img:'https://via.placeholder.com/400x300.png?text=Oatmeal+Raisin'},
+      {id:4,name:'Peanut Butter Bliss',price:23000,img:'https://via.placeholder.com/400x300.png?text=Peanut+Butter'},
+      {id:5,name:'Matcha White Choco',price:27000,img:'https://via.placeholder.com/400x300.png?text=Matcha+White+Choco'},
+      {id:6,name:'Caramel Sea Salt',price:26000,img:'https://via.placeholder.com/400x300.png?text=Caramel+Sea+Salt'}
+    ];
+
+    // ======= RENDER PRODUK =======
+    const productGrid = document.getElementById('productGrid');
+    products.forEach(p=>{
+      const card = document.createElement('div'); card.className='card';
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.name}" />
+        <h3>${p.name}</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="price">Rp ${numberWithCommas(p.price)}</div>
+          <button class="add" data-id="${p.id}">Tambah</button>
+        </div>
+      `;
+      productGrid.appendChild(card);
+    });
+
+    // ======= KERANJANG =======
+    let cart = {};
+    const cartCount = document.getElementById('cartCount');
+    const cartPanel = document.getElementById('cartPanel');
+    const cartItemsDiv = document.getElementById('cartItems');
+    const cartTotalDiv = document.getElementById('cartTotal');
+
+    document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',e=>{
+      const id = Number(e.currentTarget.dataset.id);
+      addToCart(id);
+    }));
+
+    document.getElementById('openCartBtn').addEventListener('click',()=>{
+      cartPanel.style.display = cartPanel.style.display === 'block' ? 'none' : 'block';
+    });
+
+    function addToCart(id){
+      if(!cart[id]) cart[id]=0; cart[id]++;
+      updateCartUI();
+    }
+
+    function updateCartUI(){
+      // count
+      const count = Object.values(cart).reduce((s,v)=>s+v,0);
+      cartCount.textContent = count;
+      // items
+      cartItemsDiv.innerHTML='';
+      if(count===0) cartItemsDiv.innerHTML = '<p style="color:#7b5a4a">Keranjang kosong — tambahkan cookies yang Anda suka.</p>';
+      for(const idStr in cart){
+        const id = Number(idStr); const qty = cart[id];
+        const p = products.find(x=>x.id===id);
+        const item = document.createElement('div'); item.className='cart-item';
+        item.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" />
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong>${p.name}</strong><div style="font-size:13px;color:#8b5f4a">Rp ${numberWithCommas(p.price)}</div></div>
+              <div class="qty">
+                <button data-id="${id}" data-op="dec">-</button>
+                <div>${qty}</div>
+                <button data-id="${id}" data-op="inc">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+        cartItemsDiv.appendChild(item);
+      }
+      // attach qty listeners
+      cartItemsDiv.querySelectorAll('button[data-op]').forEach(bt=>bt.addEventListener('click',e=>{
+        const id = Number(e.currentTarget.dataset.id);
+        const op = e.currentTarget.dataset.op;
+        if(op==='inc') cart[id]++;
+        else{ cart[id]--; if(cart[id]<=0) delete cart[id]; }
+        updateCartUI();
+      }));
+
+      // total
+      const total = Object.entries(cart).reduce((s,[id,qty])=>{
+        const p = products.find(x=>x.id===Number(id));
+        return s + (p.price * qty);
+      },0);
+      cartTotalDiv.textContent = 'Rp ' + numberWithCommas(total);
+    }
+
+    function numberWithCommas(x){ return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+
+    // ======= CHECKOUT via WhatsApp =======
+    const sellerNumber = '6283821832636'; // nomor penjual: ganti sesuai kebutuhan (format internasional tanpa +)
+    document.getElementById('checkoutBtn').addEventListener('click',()=>{
+      const name = document.getElementById('custName').value.trim();
+      const addr = document.getElementById('custAddress').value.trim();
+      const pay = document.getElementById('payMethod').value;
+      if(!name || !addr){ alert('Mohon isi Nama dan Alamat lengkap sebelum checkout.'); return; }
+      const items = Object.entries(cart).map(([id,qty])=>{
+        const p = products.find(x=>x.id===Number(id));
+        return `${p.name} x ${qty} (Rp ${numberWithCommas(p.price)} each)`;
+      }).join('\n');
+      if(!items){ alert('Keranjang kosong — tambahkan produk terlebih dahulu.'); return; }
+      const total = Object.entries(cart).reduce((s,[id,qty])=>{
+        const p = products.find(x=>x.id===Number(id)); return s + (p.price * qty);
+      },0);
+
+      const message = `Halo%20Safira%20Cookies!%0A%0ASaya%20ingin%20memesan:%0A${encodeURIComponent(items)}%0A%0ATotal:%20Rp%20${numberWithCommas(total)}%0A%0ANama:%20${encodeURIComponent(name)}%0AAlamat:%20${encodeURIComponent(addr)}%0AMetode%20Pembayaran:%20${encodeURIComponent(pay)}%0A%0ATerima%20kasih.`;
+      const waUrl = `https://wa.me/${sellerNumber}?text=${message}`;
+      // open whatsapp (A-code should open link in browser which triggers WhatsApp app on mobile)
+      window.open(waUrl, '_blank');
+    });
+
+    // initial render
+    updateCartUI();
+  </script>
+</body>
+</html>
